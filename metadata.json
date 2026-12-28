@@ -1,0 +1,8 @@
+{
+  "uuid": "ipados-morph@custom",
+  "name": "iPadOS Morph Windows",
+  "description": "Asymmetric iPadOS-style spring morph animation between Dash2Dock Animated icons and windows.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.ipados-morph",
+  "version": 1
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="ipados-morph">
+  <schema id="org.gnome.shell.extensions.ipados-morph" path="/org/gnome/shell/extensions/ipados-morph/">
+
+    <key name="speed-multiplier" type="d">
+      <default>2.25</default>
+      <summary>Общий множитель скорости анимации</summary>
+    </key>
+
+    <key name="accel-curve" type="d">
+      <default>0.50</default>
+      <summary>Ускорение при открытии и зеркальное замедление при закрытии (0..0.9)</summary>
+    </key>
+
+    <key name="spring-stiffness" type="d">
+      <default>320.0</default>
+      <summary>Базовая жёсткость пружины</summary>
+    </key>
+
+    <key name="spring-damping" type="d">
+      <default>26.0</default>
+      <summary>Базовое демпфирование (вязкость)</summary>
+    </key>
+
+    <key name="corner-lag-ms" type="i">
+      <default>45</default>
+      <summary>Задержка нижней грани (прилипание сверху вниз, мс)</summary>
+    </key>
+
+    <key name="taper-amount" type="d">
+      <default>0.62</default>
+      <summary>Сужение нижней грани относительно верхней (эффект листка)</summary>
+    </key>
+
+    <key name="lean-angle" type="d">
+      <default>14.0</default>
+      <summary>Угол наклона в сторону иконки в доке (градусы)</summary>
+    </key>
+
+    <key name="icon-wobble" type="d">
+      <default>16.0</default>
+      <summary>Сила инерционного воблинга иконки при посадке</summary>
+    </key>
+
+    <key name="handoff-ratio" type="d">
+      <default>0.80</default>
+      <summary>Порог передачи управления живому окну (0.2..0.98)</summary>
+    </key>
+
+    <key name="animate-close" type="b">
+      <default>true</default>
+      <summary>Анимировать сворачивание и закрытие окон</summary>
+    </key>
+
+  </schema>
+</schemalist>
