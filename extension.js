@@ -447,10 +447,16 @@ export default class IpadosMorphExtension extends Extension {
             session.lastTrapezoid = state.trapezoid;
             const isOpening = session.direction === MorphDirection.OPEN;
 
+            const currentHandoff = clamp(this._settings.get_double('handoff-ratio'), 0.2, 0.98);
+            const readyForHandoff = currentHandoff >= 0.96
+                ? state.done
+                : state.progress >= currentHandoff;
+
             if (isOpening && !session.handedOff &&
-                state.progress >= session.handoffRatio && this._isActorAlive(session.actor)) {
+                readyForHandoff && this._isActorAlive(session.actor)) {
                 this._performHandoff(session);
             }
+
 
             if (session.handedOff && this._isActorAlive(session.actor)) {
                 session.handoffElapsed += dt;

@@ -180,12 +180,23 @@ export class InterruptibleMorphPhysics {
     }
 
     getProgress() {
-        const totalSpanY = Math.abs(this.targetRect.height - this.startRect.height);
-        if (totalSpanY < 1)
+        const spanLeft = Math.abs(this.targetRect.x - this.startRect.x);
+        const spanTop = Math.abs(this.targetRect.y - this.startRect.y);
+        const spanRight = Math.abs((this.targetRect.x + this.targetRect.width) - (this.startRect.x + this.startRect.width));
+        const spanBottom = Math.abs((this.targetRect.y + this.targetRect.height) - (this.startRect.y + this.startRect.height));
+        const totalSpan = spanLeft + spanTop + spanRight + spanBottom;
+        if (totalSpan < 4)
             return 1;
-        const currentSpanY = Math.abs(this.getRect().height - this.startRect.height);
-        return clamp(currentSpanY / totalSpanY, 0, 1);
+
+        const r = this.getRect();
+        const curSpan = Math.abs(r.x - this.startRect.x) +
+            Math.abs(r.y - this.startRect.y) +
+            Math.abs((r.x + r.width) - (this.startRect.x + this.startRect.width)) +
+            Math.abs((r.y + r.height) - (this.startRect.y + this.startRect.height));
+
+        return clamp(curSpan / totalSpan, 0, 1);
     }
+
 
     getTrapezoidParams() {
         const progress = this.getProgress();
@@ -198,13 +209,18 @@ export class InterruptibleMorphPhysics {
         const winCenterX = winRect.x + winRect.width * 0.5;
         const normOffsetX = clamp((iconCenterX - winCenterX) / Math.max(300, winRect.width * 0.6), -1, 1);
 
-        const earlyPeak = Math.sin(Math.pow(progress, 0.72) * Math.PI);
-        const leanDeg = -normOffsetX * this._cfg.leanAngle * earlyPeak;
-        const taper = this._cfg.taperAmount * earlyPeak;
+        // Mirror the peak curve so OPEN shows its strongest trapezoid when the window is already large!
+        const shapedProgress = isOpening
+            ? Math.pow(progress, 1.45)
+            : Math.pow(progress, 0.72);
+        const peakCurve = Math.sin(shapedProgress * Math.PI);
+
+        const leanDeg = -normOffsetX * this._cfg.leanAngle * peakCurve;
+        const taper = this._cfg.taperAmount * peakCurve;
         const topScaleX = 1.0;
         const bottomScaleX = clamp(1.0 - taper, 0.32, 1.0);
         const waveFront = isOpening ? progress : 1.0 - progress;
-        const pitchZ = 24.0 * earlyPeak;
+        const pitchZ = 24.0 * peakCurve;
 
         return { topScaleX, bottomScaleX, waveFront, pitchZ, leanDeg, normOffsetX };
     }
